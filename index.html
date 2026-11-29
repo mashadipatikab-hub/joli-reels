@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joli Reels</title>
+  <meta name="description" content="Joli Reels — tonton drama pendek, kumpulkan koin dan poin, dan lanjutkan progres kapan saja. Mode Tamu tetap tersedia.">
+  <meta name="theme-color" content="#0c0c10">
+  <style>
+    :root {
+      --bg: #0c0c10;
+      --panel: #15151c;
+      --text: #f7f7fb;
+      --muted: #a9a9b8;
+      --accent: #ffd60a;
+      --accent-2: #ff8a00;
+      --line: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 214, 10, 0.14), transparent 36rem),
+        radial-gradient(circle at 95% 20%, rgba(255, 138, 0, 0.10), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(960px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 32px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #111;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 32px rgba(255, 190, 0, 0.22);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: clamp(16px, 2.2vw, 20px);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+      font-weight: 650;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 214, 10, 0.5);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .btn.primary {
+      color: #111;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .note {
+      margin: 0 0 54px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 54px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      justify-content: space-between;
+    }
+
+    a { color: var(--accent); }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand" aria-hidden="true">JR</div>
+      <div>
+        <div class="brand-name">Joli Reels</div>
+        <div class="brand-tag">Drama pendek, progres tetap aman.</div>
+      </div>
+    </header>
+
+    <section>
+      <p class="eyebrow">Selamat datang</p>
+      <h1>Joli Reels</h1>
+      <p class="lead">
+        Tonton drama pendek favorit, kumpulkan koin dan poin, serta lanjutkan progres kapan saja.
+        Mode Tamu tetap tersedia. Login Google bersifat opsional untuk menyambung data lama Anda.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.jolireels.joli_reels">
+          Lihat di Google Play
+        </a>
+        <a class="btn" href="https://mashadipatikab-hub.github.io/joli-reels-privacy/">
+          Kebijakan Privasi
+        </a>
+        <a class="btn" href="https://mashadipatikab-hub.github.io/joli-reels-terms/">
+          Ketentuan Layanan
+        </a>
+      </div>
+
+      <p class="note">
+        Link Google Play akan aktif penuh setelah aplikasi dipublikasikan. Untuk pertanyaan, hubungi
+        <a href="mailto:jolireels@gmail.com">jolireels@gmail.com</a>.
+      </p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Mode Tamu tetap ada</h2>
+        <p>Aplikasi tetap bisa dipakai tanpa akun. Data progres lama tidak dihapus.</p>
+      </article>
+      <article class="card">
+        <h2>Data tersimpan</h2>
+        <p>Profil dan interaksi tersimpan di Supabase, sementara media tetap tersimpan di R2.</p>
+      </article>
+      <article class="card">
+        <h2>Google opsional</h2>
+        <p>Saat dihubungkan, koin, poin saldo, poin hadiah, dan VIP lama ikut terbawa.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 Joli Reels. Seluruh hak dilindungi.</span>
+      <span>
+        <a href="https://mashadipatikab-hub.github.io/joli-reels-privacy/">Privasi</a>
+        ·
+        <a href="https://mashadipatikab-hub.github.io/joli-reels-terms/">Ketentuan</a>
+        ·
+        <a href="mailto:jolireels@gmail.com">Kontak</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
